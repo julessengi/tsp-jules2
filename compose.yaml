@@ -1,0 +1,15 @@
+services:
+  tsp:
+    build: .
+    environment:
+      TSP_HOST: 0.0.0.0
+      TSP_DOCKER: "1"
+      TSP_PORT: 3000
+      TSP_DATA_DIR: /app/.local
+    ports:
+      - "127.0.0.1:3000:3000"
+    volumes:
+      - tsp_data:/app/.local
+    restart: unless-stopped
+volumes:
+  tsp_data:

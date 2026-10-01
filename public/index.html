@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="tsp-token" content="__TSP_TOKEN__">
+  <title>TSP-JULES2 — Studio de décision</title>
+  <link rel="stylesheet" href="/style.css">
+  <script type="module" src="/app.js"></script>
+</head>
+<body>
+  <div class="shell">
+    <aside class="sidebar">
+      <div class="brand"><div class="brand-mark"><span>✳</span></div><div><strong>TSP<span>.</span></strong><small>TECHNOLOGY · SKILLS · PERFORMANCE</small></div></div>
+      <div class="side-label">ESPACE DE TRAVAIL</div>
+      <nav aria-label="Navigation principale">
+        <button class="nav active" data-view="overview"><span>▦</span> Vue d’ensemble</button>
+        <button class="nav" data-view="observations"><span>◉</span> Observations</button>
+        <button class="nav" data-view="simulation"><span>◇</span> Relecture</button>
+        <button class="nav" data-view="risk"><span>⬡</span> Contrôle du risque</button>
+        <button class="nav" data-view="journal"><span>▤</span> Journal</button>
+        <button class="nav" data-view="settings"><span>⚙</span> Paramètres</button>
+      </nav>
+      <div class="side-bottom">
+        <div class="side-icon">◈</div><strong>Laboratoire local</strong>
+        <p>Chaque décision commence par une observation. Chaque risque a une limite.</p>
+        <span class="chip"><i></i> Mode simulation</span>
+      </div>
+    </aside>
+    <main>
+      <header class="topbar">
+        <div class="crumb">Espace TSP <span>/</span> <b id="crumb">Vue d’ensemble</b></div>
+        <div class="top-actions"><span id="today"></span><span class="top-divider"></span><span class="avatar">JS</span></div>
+      </header>
+      <div class="page">
+        <div id="notice" role="status" aria-live="polite"></div>
+        <section class="view active" id="overview">
+          <div class="hero">
+            <div class="hero-copy">
+              <div class="eyebrow"><span class="line"></span> CENTRE DE DÉCISION</div>
+              <h1>La clarté avant<br><em>l’action.</em></h1>
+              <p>Observez, mesurez votre exposition et documentez vos décisions. Un espace de travail pour progresser avec discipline.</p>
+              <div class="hero-actions"><button class="primary" data-jump="observations">Ajouter une observation <span>↗</span></button><button class="ghost" data-jump="risk">Évaluer le risque <span>↗</span></button></div>
+            </div>
+            <div class="orbit" aria-hidden="true"><div class="orb-ring r1"></div><div class="orb-ring r2"></div><div class="orb-core"><span>TSP</span><small>OBSERVER · DÉCIDER</small></div><div class="orb-dot d1"></div><div class="orb-dot d2"></div><div class="orb-dot d3"></div></div>
+          </div>
+          <div class="section-head"><div><span class="kicker">APERÇU</span><h2>Votre tableau de bord</h2></div><span class="subtle">Données enregistrées sur cet ordinateur</span></div>
+          <div class="metrics">
+            <div class="metric"><div class="metric-icon blue">◉</div><span>Observations</span><strong id="m-observations">0</strong><small>Points de marché consignés</small></div>
+            <div class="metric"><div class="metric-icon violet">◇</div><span>Relectures</span><strong id="m-simulations">0</strong><small>Scénarios historiques</small></div>
+            <div class="metric"><div class="metric-icon gold">▤</div><span>Journal</span><strong id="m-trades">0</strong><small>Positions documentées</small></div>
+            <div class="metric"><div class="metric-icon green">↗</div><span>Résultat consigné</span><strong id="m-pnl">0</strong><small>Unités monétaires du journal</small></div>
+          </div>
+          <div class="grid two">
+            <article class="panel"><div class="panel-title"><div><span class="kicker">ACTIVITÉ RÉCENTE</span><h3>Dernières observations</h3></div><button class="text-action" data-jump="observations">Tout voir ↗</button></div><div id="recent-observations" class="rows"></div></article>
+            <article class="panel"><div class="panel-title"><div><span class="kicker">GARDE-FOU</span><h3>Budget de risque</h3></div><span class="tag" id="risk-badge">Actif</span></div><div class="risk-highlight"><span>Risque par position</span><strong id="risk-budget">—</strong><small>Calculé à partir du capital configuré</small></div><div class="divider"></div><div class="fact"><span>Sessions cette semaine*</span><b id="weekly-count">0 / 4</b></div><div class="fact"><span>Perte quotidienne maximale</span><b id="daily-budget">—</b></div><p class="footnote">* Une journée avec au moins une entrée au journal est comptée comme une session.</p></article>
+          </div>
+        </section>
+        <section class="view" id="observations">
+          <div class="page-heading"><span class="kicker">01 / OBSERVER</span><h1>Observations du marché</h1><p>Consignez des prix fournis par vous. La plateforme ne récupère aucune cotation externe.</p></div>
+          <div class="grid form-layout"><article class="panel"><h3>Nouvelle observation</h3><p class="hint">Une date et un instrument permettent de reconstruire un scénario.</p><form id="observation-form" class="form"><label>Instrument<input name="instrument" placeholder="Ex. V50 ou BTCUSD" maxlength="30" required></label><label>Prix observé<input name="price" type="number" step="any" min="0.000001" placeholder="0.00" required></label><label>Source<input name="source" placeholder="Saisie manuelle" maxlength="80"></label><label>Date et heure<input name="observedAt" type="datetime-local"></label><button class="primary" type="submit">Enregistrer l’observation <span>↗</span></button></form></article>
+          <article class="panel table-panel"><div class="panel-title"><h3>Historique</h3><span class="counter" id="obs-count">0 élément</span></div><div class="table-wrap"><table><thead><tr><th>Instrument</th><th>Prix</th><th>Source</th><th>Observation</th></tr></thead><tbody id="observation-table"></tbody></table></div></article></div>
+        </section>
+        <section class="view" id="simulation">
+          <div class="page-heading"><span class="kicker">02 / COMPRENDRE</span><h1>Relecture rétrospective</h1><p>Comparez les deux dernières observations datées d’un instrument. Le résultat est hypothétique, sans prédiction ni ordre réel.</p></div>
+          <div class="grid form-layout"><article class="panel"><h3>Créer une relecture</h3><p class="hint">Au moins deux observations distinctes du même instrument sont requises.</p><form id="simulation-form" class="form"><label>Instrument<input name="instrument" placeholder="Ex. V50" required></label><label>Direction<select name="direction"><option value="LONG">Longue — achat</option><option value="SHORT">Courte — vente</option></select></label><label>Quantité hypothétique<input name="quantity" type="number" min="0.000001" step="any" value="1" required></label><button class="primary" type="submit">Calculer la relecture <span>↗</span></button></form></article><article class="panel"><div class="panel-title"><h3>Résultat</h3><span class="tag muted">Historique seulement</span></div><div id="simulation-result" class="placeholder">Votre prochaine relecture apparaîtra ici.</div><div class="divider"></div><h4>Relectures récentes</h4><div id="simulation-list" class="rows"></div></article></div>
+        </section>
+        <section class="view" id="risk">
+          <div class="page-heading"><span class="kicker">03 / PROTÉGER</span><h1>Contrôle du risque</h1><p>Estimez une taille maximale en fonction du capital, du stop et du budget de risque. Un calcul de discipline, pas une recommandation d’investissement.</p></div>
+          <div class="grid form-layout"><article class="panel"><h3>Calculateur de position</h3><form id="risk-form" class="form"><label>Capital disponible<input name="capital" type="number" min="0.01" step="any" required></label><label>Prix d’entrée<input name="entry" type="number" min="0.000001" step="any" required></label><label>Prix du stop<input name="stop" type="number" min="0.000001" step="any" required></label><label>Risque maximal (%)<input name="riskPercent" type="number" min="0.01" max="5" step="any" required></label><button class="primary" type="submit">Évaluer le budget <span>↗</span></button></form></article><article class="panel"><div class="panel-title"><h3>Décision du garde-fou</h3><span class="tag" id="risk-status">À évaluer</span></div><div id="risk-result" class="placeholder">Saisissez vos paramètres pour calculer une limite de risque.</div><div class="divider"></div><p class="hint">Le calcul suppose que la valeur d’un point de prix par unité est égale à 1. Vérifiez le contrat de votre instrument avant toute décision réelle.</p></article></div>
+        </section>
+        <section class="view" id="journal">
+          <div class="page-heading"><span class="kicker">04 / APPRENDRE</span><h1>Journal de trading</h1><p>Documentez une opération passée et ses frais. Le résultat est calculé à partir des valeurs saisies.</p></div>
+          <div class="grid form-layout"><article class="panel"><h3>Nouvelle entrée</h3><form id="trade-form" class="form"><label>Instrument<input name="instrument" placeholder="Ex. V50" required></label><label>Direction<select name="direction"><option value="LONG">Longue — achat</option><option value="SHORT">Courte — vente</option></select></label><div class="form-pair"><label>Entrée<input name="entry" type="number" step="any" min="0.000001" required></label><label>Sortie<input name="exit" type="number" step="any" min="0.000001" required></label></div><div class="form-pair"><label>Quantité<input name="quantity" type="number" step="any" min="0.000001" required></label><label>Frais<input name="fees" type="number" step="any" min="0" value="0"></label></div><label>Date de clôture<input name="closedAt" type="datetime-local"></label><label>Note<textarea name="note" rows="3" maxlength="1000" placeholder="Contexte, plan, émotion, leçon…"></textarea></label><button class="primary" type="submit">Ajouter au journal <span>↗</span></button></form></article><article class="panel table-panel"><div class="panel-title"><h3>Opérations consignées</h3><span class="counter" id="trade-count">0 entrée</span></div><div class="table-wrap"><table><thead><tr><th>Date</th><th>Instrument</th><th>Sens</th><th>Résultat</th></tr></thead><tbody id="trade-table"></tbody></table></div></article></div>
+        </section>
+        <section class="view" id="settings">
+          <div class="page-heading"><span class="kicker">05 / CONFIGURER</span><h1>Paramètres locaux</h1><p>Ces limites servent aux calculs et à la suspension des relectures. Elles ne pilotent aucun courtier.</p></div>
+          <div class="grid form-layout"><article class="panel"><h3>Limites personnelles</h3><form id="settings-form" class="form"><label>Capital de référence<input name="capital" type="number" min="0.01" step="any" required></label><label>Risque par position (%)<input name="riskPercent" type="number" min="0.01" max="5" step="any" required></label><label>Perte quotidienne maximale (%)<input name="dailyLossPercent" type="number" min="0.01" max="20" step="any" required></label><label>Sessions hebdomadaires maximales<input name="maxWeeklySessions" type="number" min="1" max="7" step="1" required></label><label class="toggle-row"><input name="suspended" type="checkbox"><span><b>Suspendre les relectures</b><small>Arrêt manuel immédiat du module de simulation</small></span></label><button class="primary" type="submit">Enregistrer les paramètres <span>↗</span></button></form></article><article class="panel"><h3>Vos données</h3><p class="hint">Les données restent sur cet ordinateur dans le dossier <code>.local</code>. Sauvegardez régulièrement une copie.</p><button id="export-button" class="secondary">Télécharger une sauvegarde JSON ↓</button><div class="divider"></div><h4>Cadre d’utilisation</h4><ul class="principles"><li>Aucun ordre réel et aucune connexion à un compte de courtage.</li><li>Aucune cotation reçue automatiquement.</li><li>Accès réservé à cet ordinateur et à un seul utilisateur.</li><li>La sauvegarde exportée doit rester privée.</li></ul></article></div>
+        </section>
+        <footer>© TSP — Technology, Skills & Performance <span>·</span> Atelier local de décision <span>·</span> Version 1.0</footer>
+      </div>
+    </main>
+  </div>
+</body>
+</html>
